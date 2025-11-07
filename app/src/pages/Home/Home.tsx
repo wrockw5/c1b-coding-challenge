@@ -1,5 +1,5 @@
 import './Home.scss';
-import React, { Fragment } from 'react';
+import React from 'react';
 import Nav from '../../Components/Nav/Nav';
 
 export default ({path}) => {

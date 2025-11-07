@@ -12,11 +12,11 @@ export default ({currentPage}) => {
             {routes.map((route: IRoute, index) => {
                 return route.path === currentPage ? (
                     <Fragment key={index}>
-                        <span>{route.path.slice(1) || 'Home'}</span>&nbsp;{routes.length - 1 !== index && '|'}&nbsp;
+                        <span>{route.linkTitle}</span>&nbsp;{routes.length - 1 !== index && '|'}&nbsp;
                     </Fragment>
                 ) : (
                     <Fragment key={index}>
-                        <Link to={route.path}>{route.path !== '/' ? route.path.slice(1) : 'Home'}</Link>&nbsp;{routes.length - 1 !== index && '|'}&nbsp;
+                        <Link to={route.path}>{route.linkTitle}</Link>&nbsp;{routes.length - 1 !== index && '|'}&nbsp;
                     </Fragment>
                 )
             })}

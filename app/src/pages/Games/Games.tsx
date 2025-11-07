@@ -19,27 +19,31 @@ export default ({path}) => {
 
     
     useEffect(() => {
-        fetchGamesList().then(setGames);
+        fetchGamesList().then(setGames).catch(console.error);
     }, []);
 
     return (
         <section className='Games'>
             <Nav currentPage={path}/>
             <table>
-                <tr>
-                    <th>Date</th>
-                    <th>Home Team</th>
-                    <th>Away Team</th>
-                    <th>Result</th>
-                </tr>
-                {games?.map((game: IGame, index) => (
-                    <tr key={index}>
-                        <td>{new Date(game.date).toLocaleString()}</td>
-                        <td><div className='logo'><img src={game.homeTeamLogo}/></div><div className='teamName'>{game.homeTeam}</div></td>
-                        <td><div className='logo'><img src={game.awayTeamLogo}/></div><div className='teamName'>{game.awayTeam}</div></td>
-                        <td>{game.homeScore}&nbsp;-&nbsp;{game.awayScore}</td>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Home Team</th>
+                        <th>Away Team</th>
+                        <th>Result</th>
                     </tr>
-                ))}
+                </thead>
+                <tbody>
+                    {games?.map((game: IGame, index) => (
+                        <tr key={index}>
+                            <td>{new Date(game.date).toLocaleString()}</td>
+                            <td><div className='logo'><img src={game.homeTeamLogo}/></div><div className='teamName'>{game.homeTeam}</div></td>
+                            <td><div className='logo'><img src={game.awayTeamLogo}/></div><div className='teamName'>{game.awayTeam}</div></td>
+                            <td>{game.homeScore}&nbsp;-&nbsp;{game.awayScore}</td>
+                        </tr>
+                    ))}
+                </tbody>
             </table>
         </section>
     );

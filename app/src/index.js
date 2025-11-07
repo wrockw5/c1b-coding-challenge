@@ -1,3 +1,4 @@
+import './index.scss';
 import { createRoot } from 'react-dom/client';
 import React, { StrictMode } from 'react';
 import { App } from './App';
