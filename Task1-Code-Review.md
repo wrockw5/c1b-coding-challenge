@@ -48,7 +48,7 @@ Images on the `Games.tsx` page do not have `alt` tags.
 
 ### Backend
 
-`GamesServiceImpl.java` uses static a `RestTemplate` without configuring the connect or read timeouts, which can cause requests to hang and makes testing harder.
+`GamesServiceImpl.java` uses a static `RestTemplate` without configuring the connect or read timeouts, which can cause requests to hang and makes testing harder.
 
 The global error handler always returns a 500 response, which hides the cause of the error from the UI.
 
@@ -63,3 +63,9 @@ Error handling is done only with `console.error` and is not handled in the UI.
 There is no caching setup, but the API has strict limits.
 
 The data is limited to a single season.
+
+## Update to fix identified issue
+
+### Frontend
+
+Added `alt` attribute to images on `Games.tsx` for improved accessibility.
