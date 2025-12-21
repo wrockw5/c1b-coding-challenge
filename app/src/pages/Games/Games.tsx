@@ -38,8 +38,8 @@ export default ({path}) => {
                     {games?.map((game: IGame, index) => (
                         <tr key={index}>
                             <td>{new Date(game.date).toLocaleString()}</td>
-                            <td><div className='logo'><img src={game.homeTeamLogo}/></div><div className='teamName'>{game.homeTeam}</div></td>
-                            <td><div className='logo'><img src={game.awayTeamLogo}/></div><div className='teamName'>{game.awayTeam}</div></td>
+                            <td><div className='logo'><img src={game.homeTeamLogo} alt={`${game.homeTeam} logo`} /></div><div className='teamName'>{game.homeTeam}</div></td>
+                            <td><div className='logo'><img src={game.awayTeamLogo} alt={`${game.awayTeam} logo`} /></div><div className='teamName'>{game.awayTeam}</div></td>
                             <td>{game.homeScore}&nbsp;-&nbsp;{game.awayScore}</td>
                         </tr>
                     ))}
