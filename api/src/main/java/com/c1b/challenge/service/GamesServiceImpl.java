@@ -3,6 +3,7 @@ package com.c1b.challenge.service;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.core.env.Environment;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
@@ -23,6 +24,7 @@ public class GamesServiceImpl implements GamesService {
     @Autowired
     private Environment env;
 
+    @Cacheable(value = "gamesBySeason", key = "#season")
     @Override
     public JSONArray getGamesList(Integer season) throws Exception {
         ResponseEntity<String> response = makeRequest(season);
