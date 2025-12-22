@@ -15,6 +15,7 @@ import org.springframework.web.client.RestTemplate;
 public class GamesServiceImpl implements GamesService {
 
     private static final String API_URL = "https://v1.hockey.api-sports.io/games";
+   
     
     @Autowired
     private RestTemplate rt;
@@ -23,22 +24,25 @@ public class GamesServiceImpl implements GamesService {
     private Environment env;
 
     @Override
-    public JSONArray getGamesList() throws Exception {
-        ResponseEntity<String> response = makeRequest();
+    public JSONArray getGamesList(Integer season) throws Exception {
+        ResponseEntity<String> response = makeRequest(season);
         JSONObject responseJson = new JSONObject(response.getBody());
         int results = responseJson.getInt("results");
         if (response.getStatusCode().is2xxSuccessful() && results != 0) {
             return formatGames(responseJson.getJSONArray("response"));
         }
-
         throw new Exception(response.getBody());
     }
 
-    private ResponseEntity<String> makeRequest() {
+    private ResponseEntity<String> makeRequest(Integer season) {
         HttpHeaders headers = new HttpHeaders();
         String apiKey = env.getProperty("api.key", "");
         headers.add("x-rapidapi-key", apiKey);
-        return rt.exchange(API_URL + "?season=2023&team=702", HttpMethod.GET, new HttpEntity<>(headers), String.class);
+        if (season == null) season = 2023;
+        if (season < 2021 || season > 2023) {
+            throw new IllegalArgumentException("Season must be between 2021 and 2023.");
+        }
+        return rt.exchange(API_URL + "?season=" + season + "&team=702", HttpMethod.GET, new HttpEntity<>(headers), String.class);
     }
 
     private JSONArray formatGames(JSONArray toFormat) {
