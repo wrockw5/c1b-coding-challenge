@@ -8,6 +8,10 @@ This is the API for the C1B Coding Challenge, it is a proxy for the sports open 
 
 To obtain an API key, navigate to https://api-sports.io/ and sign up for a free plan. Use the token provided in the `application.properties` file to successfully make API calls. Note that the free plan limits request from a key to 100 per day, so it may be worth utilizing a hard coded response while developing the front end to ensure you don't exceed the limit.
 
+## Configuration
+
+Set the `API_HOCKEY_KEY` environment variable with your api-sports.io token before running the application.
+
 ## Building
 
 This app can be built using the following command:

@@ -15,7 +15,9 @@ import org.springframework.web.client.RestTemplate;
 public class GamesServiceImpl implements GamesService {
 
     private static final String API_URL = "https://v1.hockey.api-sports.io/games";
-    private static final RestTemplate rt = new RestTemplate();
+    
+    @Autowired
+    private RestTemplate rt;
 
     @Autowired
     private Environment env;
