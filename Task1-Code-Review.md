@@ -66,6 +66,10 @@ The data is limited to a single season.
 
 ## Update to fix identified issue
 
+### Backend
+
+Updated the HTTP client configuration to prevent requests from hanging and to make the service easier to work with.
+
 ### Frontend
 
 Added loading and error states to `Games.tsx` for a cleaner user experience.
