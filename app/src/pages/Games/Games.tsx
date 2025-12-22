@@ -15,36 +15,49 @@ export interface IGame {
 
 export default ({path}) => {
 
-    let [games, setGames] = useState<Array<IGame>>([]);
-
+    const [games, setGames] = useState<Array<IGame>>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
     
     useEffect(() => {
-        fetchGamesList().then(setGames).catch(console.error);
+        setLoading(true);
+        setError(null);
+
+        fetchGamesList()
+            .then(setGames)
+            .catch((error) => setError(error?.message ?? 'Failed to load games.'))
+            .finally(() => setLoading(false));
+
     }, []);
 
     return (
         <section className='Games'>
             <Nav currentPage={path}/>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Date</th>
-                        <th>Home Team</th>
-                        <th>Away Team</th>
-                        <th>Result</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {games?.map((game: IGame, index) => (
-                        <tr key={index}>
-                            <td>{new Date(game.date).toLocaleString()}</td>
-                            <td><div className='logo'><img src={game.homeTeamLogo} alt={`${game.homeTeam} logo`} /></div><div className='teamName'>{game.homeTeam}</div></td>
-                            <td><div className='logo'><img src={game.awayTeamLogo} alt={`${game.awayTeam} logo`} /></div><div className='teamName'>{game.awayTeam}</div></td>
-                            <td>{game.homeScore}&nbsp;-&nbsp;{game.awayScore}</td>
+
+            {loading && <p>Loading games...</p>}
+            {error && <p>Failed to load games.</p>}
+            {!loading && !error && (
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Home Team</th>
+                            <th>Away Team</th>
+                            <th>Result</th>
                         </tr>
-                    ))}
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        {games?.map((game: IGame, index) => (
+                            <tr key={index}>
+                                <td>{new Date(game.date).toLocaleString()}</td>
+                                <td><div className='logo'><img src={game.homeTeamLogo} alt={`${game.homeTeam} logo`} /></div><div className='teamName'>{game.homeTeam}</div></td>
+                                <td><div className='logo'><img src={game.awayTeamLogo} alt={`${game.awayTeam} logo`} /></div><div className='teamName'>{game.awayTeam}</div></td>
+                                <td>{game.homeScore}&nbsp;-&nbsp;{game.awayScore}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            )}
         </section>
     );
 };
