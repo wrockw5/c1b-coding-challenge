@@ -68,4 +68,8 @@ The data is limited to a single season.
 
 ### Frontend
 
+Added loading and error states to `Games.tsx` for a cleaner user experience.
+
+Updated the API service, `GamesService.ts`, to validate HTTP responses before attempting to parse JSON.
+
 Added `alt` attribute to images on `Games.tsx` for improved accessibility.
