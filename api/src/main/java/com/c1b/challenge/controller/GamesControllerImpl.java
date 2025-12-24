@@ -22,8 +22,11 @@ public class GamesControllerImpl implements GamesController {
     private GamesService gamesService;
 
     @GetMapping("/list")
-    public ResponseEntity<String> getList(@RequestParam(required = false) Integer season) throws Exception {
-        JSONArray list = gamesService.getGamesList(season);
+    public ResponseEntity<String> getList(
+        @RequestParam(required = false) Integer season,
+        @RequestParam(required = false) Integer team
+    ) throws Exception {
+        JSONArray list = gamesService.getGamesList(season, team);
         return new ResponseEntity<>(list.toString(), HttpStatus.OK);
     }    
 }
