@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.c1b.challenge.service.GamesService;
 
@@ -21,9 +22,11 @@ public class GamesControllerImpl implements GamesController {
     private GamesService gamesService;
 
     @GetMapping("/list")
-    public ResponseEntity<String> getList() throws Exception {
-        JSONArray list = gamesService.getGamesList();
+    public ResponseEntity<String> getList(
+        @RequestParam(required = false) Integer season,
+        @RequestParam(required = false) Integer team
+    ) throws Exception {
+        JSONArray list = gamesService.getGamesList(season, team);
         return new ResponseEntity<>(list.toString(), HttpStatus.OK);
-    }
-    
+    }    
 }
